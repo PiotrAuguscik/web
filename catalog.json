@@ -34,5 +34,11 @@
     "title": "Rozbiórka",
     "description": "Zburz 75% zabudowy i broń armaty przed ludzikami z gruzu. Masz pięć żyć, a napastnicy są coraz szybsi.",
     "icon": "rozbiorka/icon.svg"
+  },
+  {
+    "slug": "orbita",
+    "title": "Orbita",
+    "description": "Zamykaj pętle, przecinaj ślady sześciu rywali i zajmij 30% kosmicznej areny.",
+    "icon": "orbita/icon.svg"
   }
 ]
