@@ -40,5 +40,11 @@
     "title": "Orbita",
     "description": "Zamykaj pętle, przecinaj ślady sześciu rywali i zajmij 30% kosmicznej areny.",
     "icon": "orbita/icon.svg"
+  },
+  {
+    "slug": "lumi",
+    "title": "Lumi — Studio mody 3D",
+    "description": "Rysuj ubrania, dobierz fryzurę i ożyw swoją postać. Połącz pozy, mrugnięcia i uśmiechy we własny film.",
+    "icon": "lumi/icon.png"
   }
 ]
