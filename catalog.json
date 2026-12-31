@@ -46,5 +46,11 @@
     "title": "Lumi — Studio mody 3D",
     "description": "Rysuj ubrania, dobierz fryzurę i ożyw swoją postać. Połącz pozy, mrugnięcia i uśmiechy we własny film.",
     "icon": "lumi/icon.png"
+  },
+  {
+    "slug": "plum",
+    "title": "Plum!",
+    "description": "Wyciskaj żel, mieszaj farby i posypuj gniotki brokatem. Ulep kaczkę albo rzuć kulką z farby!",
+    "icon": "plum/icon.svg"
   }
 ]
