@@ -64,5 +64,11 @@
     "title": "SlimePop!",
     "description": "Mieszaj kolory i dodawaj ozdoby. Rozciągaj, zgniataj i zakręcaj slime w sześciu kształtach.",
     "icon": "slimepop/icon.svg"
+  },
+  {
+    "slug": "plum-lab",
+    "title": "Plum! LAB",
+    "description": "Eksperymentuj z wodą, żelem i kulkami w 3D. Na stole XL wypróbuj trampolinę, huśtawkę i domino.",
+    "icon": "plum-lab/icon.svg"
   }
 ]

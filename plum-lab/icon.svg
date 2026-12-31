@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#33558e"/><stop offset="1" stop-color="#0e1a39"/></linearGradient>
+<linearGradient id="liquid" x2=".4" y2="1"><stop stop-color="#e0b0ff"/><stop offset="1" stop-color="#8f37fb"/></linearGradient>
+<radialGradient id="ball" cx=".28" cy=".2" r=".83"><stop stop-color="#fff591"/><stop offset=".58" stop-color="#ffac27"/><stop offset="1" stop-color="#fb5137"/></radialGradient>
+</defs>
+<rect width="128" height="128" rx="31" fill="url(#sky)"/>
+<path d="M56 23v29L26 95Q21 106 34 106h60q13 0 8-11L72 52V23M48 22h32" fill="#163965" stroke="#55f2d5" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 67C60 72 69 60 76 66L96 97Q98 100 92 100H35Q30 100 34 95Z" fill="url(#liquid)"/>
+<g fill="#e1fff9"><circle cx="65" cy="61" r="3"/><circle cx="57" cy="81" r="6"/><circle cx="75" cy="89" r="3"/><circle cx="71" cy="76" r="2"/><path d="M25 25Q26 37 37 38Q26 39 25 51Q24 39 13 38Q24 37 25 25"/></g>
+<circle cx="99" cy="46" r="16" fill="url(#ball)"/><ellipse cx="93" cy="39" rx="5" ry="3" fill="white" transform="rotate(-32 93 39)"/>
+</svg>
