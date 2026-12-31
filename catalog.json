@@ -52,5 +52,11 @@
     "title": "Plum!",
     "description": "Wyciskaj żel, mieszaj farby i posypuj gniotki brokatem. Ulep kaczkę albo rzuć kulką z farby!",
     "icon": "plum/icon.svg"
+  },
+  {
+    "slug": "gniotkowo",
+    "title": "Gniotkowo",
+    "description": "Narysuj własnego gniotka, ozdób go i pościskaj. Zapisane stworki czekają w Twojej galerii.",
+    "icon": "gniotkowo/icon.svg"
   }
 ]
