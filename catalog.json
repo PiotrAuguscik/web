@@ -58,5 +58,11 @@
     "title": "Gniotkowo",
     "description": "Narysuj własnego gniotka, ozdób go i pościskaj. Zapisane stworki czekają w Twojej galerii.",
     "icon": "gniotkowo/icon.svg"
+  },
+  {
+    "slug": "slimepop",
+    "title": "SlimePop!",
+    "description": "Mieszaj kolory i dodawaj ozdoby. Rozciągaj, zgniataj i zakręcaj slime w sześciu kształtach.",
+    "icon": "slimepop/icon.svg"
   }
 ]
