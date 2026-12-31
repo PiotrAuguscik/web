@@ -870,7 +870,7 @@ function liftPot(){
 }
 function startGrab(o,point,h){
  if(potHold&&o!==pot)releasePot();
- focusOn(o);h.o=o;
+ focusOn(o);h.o=o;h.action='grab';
  if(o===gel){
   h.gel=true;h.pivot=point.clone();h.target=point.clone();h.neighbours=[];
   for(let p of gel.pts){let d=p.distanceTo(point);if(d<.89)h.neighbours.push({p,offset:p.clone().sub(point),k:.65*(1-d/.9)})}
@@ -886,7 +886,7 @@ function pointerDown(e){
  if(![0,1,2].includes(e.button))return;unlock();
  stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
  if(pointers.size>=2){stopHand(true);let [a,b]=pointers.values();pinch={d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])),zoom};return}
- let h=hold={x:e.clientX,y:e.clientY,id:e.pointerId,time:clock(),lastT:clock(),action:mode};
+ let h=hold={x:e.clientX,y:e.clientY,id:e.pointerId,time:clock(),lastT:clock(),action:mode==='grab'?'orbit':mode};
  rayAt(e);
  if((e.button===1||e.shiftKey)&&!trial){h.action='pan';h.anchor=atHeight(camTarget.y);return}
  if(e.button===2||trial){h.action='orbit';return}
@@ -925,7 +925,8 @@ function pointerMove(e){
  let dx=e.clientX-h.x,dy=e.clientY-h.y;
  if(!dx&&!dy)return;
  if(h.action==='domino'){
-  h.action='grab';startGrab(h.o,h.o.p,h)
+  if(Math.hypot(dx,dy)<4)return;
+  startGrab(h.o,h.o.p,h)
  }
  if(h.action==='pan'){
   camTarget.add(h.anchor.clone().sub(atHeight(camTarget.y)));restrictPan();fit()
@@ -951,7 +952,7 @@ function pointerMove(e){
 function stopHand(cancel=false){
  let h=hold;if(!h)return;hold=null;
  if(h.action==='domino'&&!cancel)kickDomino(h.o);
- if(h.action==='grab'&&h.o!==pot&&!h.gel){
+ if(h.action==='grab'&&h.o?.held&&h.speed&&h.o!==pot&&!h.gel){
   let speed=h.speed.multiplyScalar(cancel?0:clamp(1-(clock()-h.lastT-.036)*8,0,1));
   speed.y=speed.length()*.34;letGo(h.o,speed);
  }
@@ -976,7 +977,7 @@ function jet(p){
 }
 function drawMarker(){
  const o=hold?.o;
- marker.visible=!!(o&&o!==pot&&o!==gel&&!trial&&mode==='grab');
+ marker.visible=!!(hold?.action==='grab'&&o?.held&&o.target&&o!==pot&&o!==gel&&!trial&&mode==='grab');
  if(!marker.visible)return;
  const x=o.target.x,z=o.target.z;
  const surface=inside(x,z)?tank.level:Math.hypot(x-pot.p.x,z-pot.p.z)<pr&&pot.up.y>.8?pot.p.y+.9:.05;
@@ -1247,8 +1248,19 @@ function restart(){
  paused=false;simTime=0;updatePause();setMode('grab');resetView();if(audio)soundState();
  aim.copy(gel.p);shotSpeed=15;aimGun()
 }
-let accumulator=0,last=0,frames=0;
+let failedFrame=false,accumulator=0,last=0,frames=0;
 function frame(t){
+ try{drawFrame(t);failedFrame=false}
+ catch(err){
+  console.error(err);
+  if(failedFrame){$('#load').textContent='Kliknij, aby ponownie uruchomić laboratorium.';$('#load').onclick=()=>location.reload();$('#load').hidden=false;return}
+  failedFrame=true;
+  cancelInput();releasePot();focusOn(null);setMode('grab');accumulator=0;
+  $('#hint').textContent='Przerwano ruch. Spróbuj chwycić ponownie.';
+ }
+ requestAnimationFrame(frame)
+}
+function drawFrame(t){
  const delta=Math.min(.06,(t-last)*.001);last=t;
  if(!paused&&!$('#help').open&&!$('#tests').open&&!document.hidden&&(!trial||trial.started&&!trial.end)){
   accumulator+=delta*(slow?.25:1);
@@ -1258,7 +1270,7 @@ function frame(t){
  if(hold?.action==='shoot'){
   let power=clamp((clock()-hold.time)/1.12,0,1);shotSpeed=14+power*14;$('#meter div').style.width=(15+power*85)+'%';aimGun()
  }
- drawProps();drawMarker();if(frames++%5===0){read();if(trial&&trial.started&&!trial.end)showTrial()}renderer.render(scene,cam);requestAnimationFrame(frame)
+ drawProps();drawMarker();if(frames++%5===0){read();if(trial&&trial.started&&!trial.end)showTrial()}renderer.render(scene,cam)
 }
 async function boot(){
  try{
